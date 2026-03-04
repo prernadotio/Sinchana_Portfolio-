@@ -1,0 +1,156 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.splash__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--dark-brown);
+  transform-origin: center;
+}
+
+.splash.exit .splash__bg {
+  animation: splashExit 0.7s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes splashExit {
+  0% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+  100% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+}
+
+.splash__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.splash__content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.splash.text .splash__content,
+.splash.exit .splash__content {
+  opacity: 1;
+}
+
+.splash__hearts {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.splash__hearts span {
+  color: var(--tan);
+  font-size: 1.2rem;
+  animation: heartPulse 1.5s ease-in-out infinite;
+}
+
+.splash__hearts span:nth-child(2) { animation-delay: 0.2s; }
+.splash__hearts span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.splash__sub {
+  font-family: var(--font-elegant);
+  font-size: 1rem;
+  color: var(--tan);
+  letter-spacing: 0.2em;
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.6s 0.1s ease both;
+}
+
+.splash__title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.splash__word {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12vw, 7rem);
+  font-weight: 900;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  animation: fadeInUp 0.6s 0.2s ease both;
+}
+
+.splash__word--outline {
+  -webkit-text-stroke: 2px var(--tan);
+  color: transparent;
+  animation-delay: 0.35s;
+}
+
+.splash__name {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--beige);
+  margin-bottom: 1.2rem;
+  animation: fadeInUp 0.6s 0.5s ease both;
+}
+
+.splash__line {
+  width: 60px;
+  height: 1px;
+  background: var(--tan);
+  margin: 0 auto 1.2rem;
+  animation: lineGrow 0.6s 0.65s ease both;
+}
+
+@keyframes lineGrow {
+  from { width: 0; opacity: 0; }
+  to { width: 60px; opacity: 1; }
+}
+
+.splash__tagline {
+  font-family: var(--font-elegant);
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  font-style: italic;
+  animation: fadeInUp 0.6s 0.75s ease both;
+}
+
+/* Corner decorations */
+.splash__corner {
+  position: absolute;
+  color: var(--tan);
+  opacity: 0.4;
+  font-size: 1.2rem;
+  animation: cornerFade 1s 0.3s ease both;
+}
+
+.splash__corner--tl { top: 2rem; left: 2rem; }
+.splash__corner--tr { top: 2rem; right: 2rem; }
+.splash__corner--bl { bottom: 2rem; left: 2rem; }
+.splash__corner--br { bottom: 2rem; right: 2rem; }
+
+@keyframes cornerFade {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 0.4; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
